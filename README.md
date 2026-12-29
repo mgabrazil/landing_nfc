@@ -4,14 +4,12 @@ Página estática (HTML, CSS e JS, sem instalação). Abra `index.html` para ver
 
 ## O que editar
 - **Cupom:** `config.js` (código, porcentagem e validade).
-- **Unidades e WhatsApp:** lista `#lista` no `index.html`. É a única lista; a janela do cupom copia dela.
+- **Unidades e WhatsApp:** lista `#lista` no `index.html`. O botão "Quero meu cupom" usa sempre o número da EPTG dessa lista.
 
 ## Endereço para gravar em cada cartão
-Acrescente `?loja=` ao endereço publicado. O botão do cupom abre direto o WhatsApp daquela loja:
+Grave o endereço publicado. O botão do cupom abre sempre o WhatsApp da EPTG. Se quiser destacar uma loja no topo da lista de unidades, acrescente:
 
 `?loja=eptg` · `?loja=valparaiso` · `?loja=asa-sul` · `?loja=asa-norte` · `?loja=aguas-claras`
-
-Sem `?loja=`, o cliente escolhe a unidade.
 
 ## Gravar o NTAG215
 Use o app **NFC Tools** (Android ou iPhone), não o TagMo: o TagMo grava dados de amiibo e pode bloquear a tag de vez.

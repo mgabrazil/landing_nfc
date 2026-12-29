@@ -8,13 +8,10 @@
 
   // Mensagem pronta: a loja sabe que o cliente veio do cartão.
   const links = [...document.querySelectorAll("#lista [data-loja]")];
-  for (const a of links) {
-    const nome = a.querySelector("b").textContent;
-    a.href += "?text=" + encodeURIComponent(
-      `Oi! Vim pelo cartão da portaria e quero meu cupom de desconto${desconto ? " de " + desconto : ""}. (Loja ${nome})`);
-  }
+  const texto = "Oi! Vim pelo cartão da portaria e quero meu cupom de desconto.";
+  for (const a of links) a.href += "?text=" + encodeURIComponent(texto);
 
-  // Cartão gravado com ?loja=asa-sul já abre o WhatsApp daquela loja.
+  // Cartão gravado com ?loja=asa-sul mostra aquela loja em destaque no topo da lista.
   const pedida = new URLSearchParams(location.search).get("loja");
   const daqui = links.find((a) => a.dataset.loja === pedida);
   if (daqui) {
@@ -44,24 +41,17 @@
     };
   }
 
-  const dlg = $("escolha");
-  $("escolha-lista").innerHTML = $("lista").innerHTML;
-  for (const a of document.querySelectorAll("[data-cupom]")) {
+  // "Quero meu cupom" vai sempre para o WhatsApp da EPTG.
+  const eptg = links.find((a) => a.dataset.loja === "eptg");
+  for (const a of document.querySelectorAll(".botao[data-cupom]")) {
     if (comCodigo) {
       a.href = "https://loja.unipaperbsb.com.br/";
       a.classList.remove("zap");
       a.querySelector("svg").remove();
       a.querySelector("span").textContent = "Usar no site";
-    } else if (daqui) {
-      a.href = daqui.href;
     } else {
-      a.onclick = (e) => { if (dlg.showModal) { e.preventDefault(); dlg.showModal(); } };
+      a.href = eptg.href;
     }
   }
-  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
-
-  // A barra fixa só aparece quando o cupom saiu da tela por cima.
-  new IntersectionObserver(([e]) => {
-    $("barra").classList.toggle("visivel", !e.isIntersecting && e.boundingClientRect.top < 0);
-  }).observe($("cupom"));
+  $("flutuante").href = eptg.href;
 })();
