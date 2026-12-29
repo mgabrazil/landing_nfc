@@ -2,7 +2,7 @@
 :root{--amarelo:#feca09;--marinho:#233360;--laranja:#ef7b1a;--azul:#026bae;--petroleo:#079dac;--papel:#f7f7f5;--zap:#0b7a3e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:500 1rem/1.5 Montserrat,system-ui,sans-serif;color:var(--marinho);background:var(--papel);padding-bottom:env(safe-area-inset-bottom)}
+body{font:500 1rem/1.5 Montserrat,system-ui,sans-serif;color:var(--marinho);background:var(--papel)}
 img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:inherit;text-decoration:none}
@@ -11,8 +11,7 @@ ul{list-style:none}
 h1,h2{font-weight:900;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:1.5rem}
 
-.marca{background:var(--marinho);padding:.9rem 1.25rem}
-.marca img{width:8.5rem;margin:auto}
+.logo{width:9.5rem;margin:0 auto 1.4rem}
 /* papel quadriculado, como no banner da loja */
 .topo{overflow:hidden;background:#fff linear-gradient(#fff 20%,#fff0 75%);position:relative;isolation:isolate}
 .topo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#dadcdc 1px,transparent 1px) 0 0/28px 28px,linear-gradient(270deg,#dadcdc 1px,transparent 1px) 0 0/28px 28px}
@@ -22,7 +21,7 @@ h1{font-size:clamp(2rem,10.4vw,3.25rem);white-space:nowrap}
 .chamada p{margin-top:.9rem;font-weight:600}
 .cena{width:calc(100% + 2.5rem);max-width:none;margin:.5rem -1.25rem 0}
 
-main{max-width:60rem;margin:auto;padding:0 1.25rem}
+.dentro{max-width:60rem;margin:auto;padding:0 1.25rem}
 .cupom{position:relative;margin-top:-2.75rem;background:var(--amarelo);padding:1.4rem 1.25rem 1.25rem;border-radius:.5rem;display:grid;gap:1.1rem}
 /* picote de cupom: dois furos e a linha tracejada */
 .cupom .botao{position:relative;margin-top:1.1rem}
@@ -37,7 +36,6 @@ main{max-width:60rem;margin:auto;padding:0 1.25rem}
 .botao:active,.unidades a:active{transform:translateY(1px)}
 
 .bloco{padding:2.75rem 0 0}
-.apoio{margin-top:.35rem}
 /* mosaico da marca: blocos de cor encostados, com as fotos recortadas */
 .mosaico{display:grid;grid-template-columns:1fr 1fr;margin-top:1.1rem;border-radius:.5rem;overflow:hidden}
 .mosaico a{position:relative;overflow:hidden;color:var(--marinho)}
@@ -69,27 +67,34 @@ main{max-width:60rem;margin:auto;padding:0 1.25rem}
 .vantagens li+li p{border-top:1px solid #dadcdc}
 .vantagens b{font-weight:800;font-size:1.1rem;line-height:1.2;margin-bottom:.2rem}
 
-.unidades{display:grid;gap:.6rem;margin-top:1.1rem}
-.unidades a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;padding:.7rem 1.1rem;background:#fff;border-radius:.5rem}
-.unidades b{display:block;font-weight:800;font-size:1.1rem;line-height:1.25}
-.unidades small{font-size:.875rem}
-.unidades svg{width:1.9rem;height:1.9rem;color:var(--zap);flex:none}
-.unidades .daqui{background:var(--amarelo)}
+/* lojas: painel de ponta a ponta que fecha a página */
+.lojas{margin-top:3rem;padding:2.5rem 0 calc(1.75rem + env(safe-area-inset-bottom));background:var(--marinho);color:#fff}
+.lojas h2{font-size:1.9rem}
+.lojas-texto p{margin-top:.6rem}
+.unidades{margin-top:1.25rem}
+.unidades li+li{border-top:1px solid #ffffff2e}
+.unidades li{display:flex;align-items:center;gap:.6rem;padding:1.05rem 0}
+.unidades p{flex:1;font-size:.95rem;line-height:1.35}
+.unidades b{display:block;font-weight:900;font-size:1.35rem;line-height:1.15;letter-spacing:-.02em;margin-bottom:.25rem}
+.unidades a{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;transition:transform .15s}
+.unidades a:hover{transform:scale(1.08)}
+.unidades svg{width:1.6rem;height:1.6rem}
+.mapa{background:var(--amarelo);color:var(--marinho)}
+.conversa{background:#25d366;color:#fff}
+.unidades .daqui{margin:0 -1.25rem;padding-inline:1.25rem;background:var(--azul)}
 
-footer{margin-top:3rem;background:var(--marinho);color:#fff;padding-bottom:5.5rem}
-.faixa{width:100%;max-width:60rem;margin:auto}
-footer p{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;padding-top:1.25rem;font-weight:700}
-footer a{padding:.6rem 0}
 
 /* WhatsApp flutuante com onda pulsante, igual ao da loja */
 .flutuante{position:fixed;z-index:5;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:3.75rem;height:3.75rem;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 18px #23336040}
 .flutuante::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#25d366;animation:onda 2.4s ease-out infinite}
+.flutuante{transition:opacity .2s,visibility .2s}
+.flutuante.sai{opacity:0;visibility:hidden}
 .flutuante svg{width:2.1rem;height:2.1rem}
 @keyframes onda{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
 
 @media(min-width:48rem){
-  .marca img{width:10rem;margin:0 auto}
-  .miolo{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;padding-top:2rem}
+  .logo{grid-column:1/-1;width:12rem;margin:0 auto}
+  .miolo{display:grid;grid-template-columns:1fr 1.15fr;gap:1.5rem 2.5rem;padding-top:2rem}
   .chamada{align-self:center;padding-bottom:4rem}
   .cena{width:100%;margin:0;align-self:end}
   .cupom{grid-template-columns:1fr auto;align-items:center;padding:1.75rem 2rem}
@@ -106,6 +111,9 @@ footer a{padding:.6rem 0}
   .vantagens li+li p{border-top:0}
   .vantagens svg{width:4.25rem;padding:.65rem}
   .vantagens b{font-size:1rem}
-  .unidades{grid-template-columns:1fr 1fr}
+  .lojas{padding:4rem 0 3rem}
+  .lojas .dentro{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem}
+  .lojas h2{font-size:2.5rem}
+  .unidades{margin-top:-1rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mosaico img{transition:none}.flutuante::before{animation:none}}
